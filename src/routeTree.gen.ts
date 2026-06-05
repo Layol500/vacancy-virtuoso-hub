@@ -12,12 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
-import { Route as AppMatchRouteImport } from './routes/_app.match'
-import { Route as AppJobsRouteImport } from './routes/_app.jobs'
-import { Route as AppCvRouteImport } from './routes/_app.cv'
-import { Route as AppCoverLettersRouteImport } from './routes/_app.cover-letters'
-import { Route as AppCoverLetterRouteImport } from './routes/_app.cover-letter'
-import { Route as AppApplicationsRouteImport } from './routes/_app.applications'
+import { Route as AppUploadRouteImport } from './routes/_app.upload'
+import { Route as AppManageRouteImport } from './routes/_app.manage'
+import { Route as AppBrowseRouteImport } from './routes/_app.browse'
+import { Route as AppWatchVideoIdRouteImport } from './routes/_app.watch.$videoId'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -33,101 +31,73 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppMatchRoute = AppMatchRouteImport.update({
-  id: '/match',
-  path: '/match',
+const AppUploadRoute = AppUploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
   getParentRoute: () => AppRoute,
 } as any)
-const AppJobsRoute = AppJobsRouteImport.update({
-  id: '/jobs',
-  path: '/jobs',
+const AppManageRoute = AppManageRouteImport.update({
+  id: '/manage',
+  path: '/manage',
   getParentRoute: () => AppRoute,
 } as any)
-const AppCvRoute = AppCvRouteImport.update({
-  id: '/cv',
-  path: '/cv',
+const AppBrowseRoute = AppBrowseRouteImport.update({
+  id: '/browse',
+  path: '/browse',
   getParentRoute: () => AppRoute,
 } as any)
-const AppCoverLettersRoute = AppCoverLettersRouteImport.update({
-  id: '/cover-letters',
-  path: '/cover-letters',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCoverLetterRoute = AppCoverLetterRouteImport.update({
-  id: '/cover-letter',
-  path: '/cover-letter',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppApplicationsRoute = AppApplicationsRouteImport.update({
-  id: '/applications',
-  path: '/applications',
+const AppWatchVideoIdRoute = AppWatchVideoIdRouteImport.update({
+  id: '/watch/$videoId',
+  path: '/watch/$videoId',
   getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
-  '/applications': typeof AppApplicationsRoute
-  '/cover-letter': typeof AppCoverLetterRoute
-  '/cover-letters': typeof AppCoverLettersRoute
-  '/cv': typeof AppCvRoute
-  '/jobs': typeof AppJobsRoute
-  '/match': typeof AppMatchRoute
+  '/browse': typeof AppBrowseRoute
+  '/manage': typeof AppManageRoute
+  '/upload': typeof AppUploadRoute
+  '/watch/$videoId': typeof AppWatchVideoIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
-  '/applications': typeof AppApplicationsRoute
-  '/cover-letter': typeof AppCoverLetterRoute
-  '/cover-letters': typeof AppCoverLettersRoute
-  '/cv': typeof AppCvRoute
-  '/jobs': typeof AppJobsRoute
-  '/match': typeof AppMatchRoute
+  '/browse': typeof AppBrowseRoute
+  '/manage': typeof AppManageRoute
+  '/upload': typeof AppUploadRoute
   '/': typeof AppIndexRoute
+  '/watch/$videoId': typeof AppWatchVideoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
-  '/_app/applications': typeof AppApplicationsRoute
-  '/_app/cover-letter': typeof AppCoverLetterRoute
-  '/_app/cover-letters': typeof AppCoverLettersRoute
-  '/_app/cv': typeof AppCvRoute
-  '/_app/jobs': typeof AppJobsRoute
-  '/_app/match': typeof AppMatchRoute
+  '/_app/browse': typeof AppBrowseRoute
+  '/_app/manage': typeof AppManageRoute
+  '/_app/upload': typeof AppUploadRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/watch/$videoId': typeof AppWatchVideoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/login'
-    | '/applications'
-    | '/cover-letter'
-    | '/cover-letters'
-    | '/cv'
-    | '/jobs'
-    | '/match'
+    | '/browse'
+    | '/manage'
+    | '/upload'
+    | '/watch/$videoId'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/login'
-    | '/applications'
-    | '/cover-letter'
-    | '/cover-letters'
-    | '/cv'
-    | '/jobs'
-    | '/match'
-    | '/'
+  to: '/login' | '/browse' | '/manage' | '/upload' | '/' | '/watch/$videoId'
   id:
     | '__root__'
     | '/_app'
     | '/login'
-    | '/_app/applications'
-    | '/_app/cover-letter'
-    | '/_app/cover-letters'
-    | '/_app/cv'
-    | '/_app/jobs'
-    | '/_app/match'
+    | '/_app/browse'
+    | '/_app/manage'
+    | '/_app/upload'
     | '/_app/'
+    | '/_app/watch/$videoId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,69 +128,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/match': {
-      id: '/_app/match'
-      path: '/match'
-      fullPath: '/match'
-      preLoaderRoute: typeof AppMatchRouteImport
+    '/_app/upload': {
+      id: '/_app/upload'
+      path: '/upload'
+      fullPath: '/upload'
+      preLoaderRoute: typeof AppUploadRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/jobs': {
-      id: '/_app/jobs'
-      path: '/jobs'
-      fullPath: '/jobs'
-      preLoaderRoute: typeof AppJobsRouteImport
+    '/_app/manage': {
+      id: '/_app/manage'
+      path: '/manage'
+      fullPath: '/manage'
+      preLoaderRoute: typeof AppManageRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/cv': {
-      id: '/_app/cv'
-      path: '/cv'
-      fullPath: '/cv'
-      preLoaderRoute: typeof AppCvRouteImport
+    '/_app/browse': {
+      id: '/_app/browse'
+      path: '/browse'
+      fullPath: '/browse'
+      preLoaderRoute: typeof AppBrowseRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/cover-letters': {
-      id: '/_app/cover-letters'
-      path: '/cover-letters'
-      fullPath: '/cover-letters'
-      preLoaderRoute: typeof AppCoverLettersRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/cover-letter': {
-      id: '/_app/cover-letter'
-      path: '/cover-letter'
-      fullPath: '/cover-letter'
-      preLoaderRoute: typeof AppCoverLetterRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/applications': {
-      id: '/_app/applications'
-      path: '/applications'
-      fullPath: '/applications'
-      preLoaderRoute: typeof AppApplicationsRouteImport
+    '/_app/watch/$videoId': {
+      id: '/_app/watch/$videoId'
+      path: '/watch/$videoId'
+      fullPath: '/watch/$videoId'
+      preLoaderRoute: typeof AppWatchVideoIdRouteImport
       parentRoute: typeof AppRoute
     }
   }
 }
 
 interface AppRouteChildren {
-  AppApplicationsRoute: typeof AppApplicationsRoute
-  AppCoverLetterRoute: typeof AppCoverLetterRoute
-  AppCoverLettersRoute: typeof AppCoverLettersRoute
-  AppCvRoute: typeof AppCvRoute
-  AppJobsRoute: typeof AppJobsRoute
-  AppMatchRoute: typeof AppMatchRoute
+  AppBrowseRoute: typeof AppBrowseRoute
+  AppManageRoute: typeof AppManageRoute
+  AppUploadRoute: typeof AppUploadRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppWatchVideoIdRoute: typeof AppWatchVideoIdRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppApplicationsRoute: AppApplicationsRoute,
-  AppCoverLetterRoute: AppCoverLetterRoute,
-  AppCoverLettersRoute: AppCoverLettersRoute,
-  AppCvRoute: AppCvRoute,
-  AppJobsRoute: AppJobsRoute,
-  AppMatchRoute: AppMatchRoute,
+  AppBrowseRoute: AppBrowseRoute,
+  AppManageRoute: AppManageRoute,
+  AppUploadRoute: AppUploadRoute,
   AppIndexRoute: AppIndexRoute,
+  AppWatchVideoIdRoute: AppWatchVideoIdRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
@@ -232,3 +184,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
