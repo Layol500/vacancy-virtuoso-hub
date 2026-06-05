@@ -1,18 +1,15 @@
 import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, FileUser, Sparkles, PenLine, Search, Kanban, Mail, LogOut } from "lucide-react";
+import { Play, Home, Library, Upload, Settings, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 
 const nav = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard, mobile: true },
-  { to: "/cv", label: "My CV", icon: FileUser, mobile: true },
-  { to: "/match", label: "ATS Match", icon: Sparkles, mobile: true },
-  { to: "/jobs", label: "Job Search", icon: Search, mobile: true },
-  { to: "/applications", label: "Tracker", icon: Kanban, mobile: true },
-  { to: "/cover-letter", label: "Cover Letter", icon: PenLine, mobile: false },
-  { to: "/cover-letters", label: "Saved Letters", icon: Mail, mobile: false },
+  { to: "/", label: "Home", icon: Home },
+  { to: "/browse", label: "Browse", icon: Library },
+  { to: "/upload", label: "Upload", icon: Upload },
+  { to: "/manage", label: "Manage", icon: Settings },
 ] as const;
 
 export function AppLayout() {
@@ -25,29 +22,33 @@ export function AppLayout() {
     navigate({ to: "/login" });
   }
 
-  const mobileNav = nav.filter((n) => n.mobile);
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-zinc-950 text-white">
       <div className="flex">
-        <aside className="hidden md:flex w-60 flex-col border-r border-border min-h-screen p-4 sticky top-0">
-          <div className="px-2 mb-6">
-            <h1 className="text-lg font-semibold tracking-tight">JobCraft</h1>
-            <p className="text-xs text-muted-foreground">Your application copilot</p>
+        {/* Sidebar (desktop) */}
+        <aside className="hidden md:flex w-60 flex-col bg-zinc-950 border-r border-zinc-800 min-h-screen p-4 sticky top-0 z-20">
+          {/* Logo */}
+          <div className="flex items-center gap-2 px-2 mb-8">
+            <div className="bg-red-600 rounded p-1.5">
+              <Play className="size-4 text-white fill-white" />
+            </div>
+            <h1 className="text-lg font-bold tracking-tight text-white">StreamVault</h1>
           </div>
+
+          {/* Nav links */}
           <nav className="flex flex-col gap-1 flex-1">
             {nav.map((n) => {
               const Icon = n.icon;
-              const active = loc.pathname === n.to;
+              const active = loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to));
               return (
                 <Link
                   key={n.to}
                   to={n.to}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
+                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-secondary text-secondary-foreground font-medium"
-                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                      ? "bg-zinc-800 text-white"
+                      : "text-zinc-400 hover:bg-zinc-800/60 hover:text-white",
                   )}
                 >
                   <Icon className="size-4" />
@@ -56,47 +57,66 @@ export function AppLayout() {
               );
             })}
           </nav>
-          <div className="border-t border-border pt-3 mt-2 space-y-2">
+
+          {/* User / sign out */}
+          <div className="border-t border-zinc-800 pt-3 mt-2 space-y-2">
             {user?.email && (
-              <p className="text-xs text-muted-foreground truncate px-2" title={user.email}>
+              <p className="text-xs text-zinc-500 truncate px-2" title={user.email}>
                 {user.email}
               </p>
             )}
-            <Button variant="ghost" size="sm" className="w-full justify-start" onClick={signOut}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full justify-start text-zinc-400 hover:text-white hover:bg-zinc-800"
+              onClick={signOut}
+            >
               <LogOut className="size-4 mr-2" /> Sign out
             </Button>
           </div>
         </aside>
-        <main className="flex-1 min-w-0 pb-24 md:pb-8">
-          <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-border sticky top-0 bg-background/95 backdrop-blur z-30">
-            <h1 className="text-base font-semibold">JobCraft</h1>
-            <Button variant="ghost" size="sm" onClick={signOut}>
+
+        {/* Main content */}
+        <main className="flex-1 min-w-0 bg-zinc-900 pb-24 md:pb-0">
+          {/* Mobile header */}
+          <div className="md:hidden flex items-center justify-between px-4 py-3 bg-zinc-950 border-b border-zinc-800 sticky top-0 z-30">
+            <div className="flex items-center gap-2">
+              <div className="bg-red-600 rounded p-1">
+                <Play className="size-3.5 text-white fill-white" />
+              </div>
+              <h1 className="text-sm font-bold text-white">StreamVault</h1>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-zinc-400 hover:text-white hover:bg-zinc-800"
+              onClick={signOut}
+            >
               <LogOut className="size-4" />
             </Button>
           </div>
-          <div className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
-            <Outlet />
-          </div>
+
+          <Outlet />
         </main>
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 border-t border-border bg-background/95 backdrop-blur z-40">
-        <div className="grid grid-cols-5">
-          {mobileNav.map((n) => {
+      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-zinc-950 border-t border-zinc-800 z-40">
+        <div className="grid grid-cols-4">
+          {nav.map((n) => {
             const Icon = n.icon;
-            const active = loc.pathname === n.to;
+            const active = loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to));
             return (
               <Link
                 key={n.to}
                 to={n.to}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 py-2 text-[10px]",
-                  active ? "text-primary" : "text-muted-foreground",
+                  "flex flex-col items-center justify-center gap-1 py-3 text-[10px] font-medium transition-colors",
+                  active ? "text-red-500" : "text-zinc-500",
                 )}
               >
                 <Icon className="size-5" />
-                <span className="leading-none">{n.label.split(" ")[0]}</span>
+                <span className="leading-none">{n.label}</span>
               </Link>
             );
           })}
